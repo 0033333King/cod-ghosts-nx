@@ -33,6 +33,10 @@ No original or translated game code, assets, shaders, game-derived binaries, tit
 
 This is an unofficial fan project, not affiliated with or endorsed by Activision, Infinity Ward or Nintendo.
 
+## Author and development
+
+**Project created and led by [0033333King (Goida)](https://github.com/0033333King).** Developed with assistance from ChatGPT and Codex (OpenAI), including coding, debugging and testing. This is Goida's independent fan project, not an official OpenAI or game-publisher project.
+
 ## Acknowledgments
 
 Development builds upon the work of [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) and [reNut](https://github.com/ChanseyIsTheBest/renut-nx). Their original notices and licenses apply to their components if included in a later source distribution. The local project uses the GNU GPL version 3 license, reproduced in LICENSE.
