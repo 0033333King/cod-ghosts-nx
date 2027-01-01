@@ -4,27 +4,27 @@
 
 An unofficial native Nintendo Switch (first-generation) port of Call of Duty: Ghosts, based on the Xbox 360 version. Development currently targets the Russian TU0 disc version, using static recompilation with ReXGlue and the reNut/deko3d rendering stack.
 
-## Development status (2026-12-28)
+## Development status (2027-01-01)
 
-The campaign reaches real-time 3D gameplay on a physical Switch. This is still experimental: lighting/texture artifacts and significant performance limits remain.
+The port reaches real-time campaign gameplay on a physical Switch. Internal build boot-47 passed PC checks on 1 January. In the latest hands-on session, the project lead reported that the sky artifacts had disappeared, the character eyes appeared improved, and gameplay reached the beginning of the space sequence before a voluntary exit. This is a progress report, not a completed campaign or release.
 
-| Internal build | Measured campaign FPS |
-| --- | ---: |
-| boot-22 | 3.32 |
-| boot-23 | 6.75 |
-| boot-24 | 7.26 |
-| boot-25 | 8.05 |
+| Earlier internal build | Measured campaign FPS | Test conditions |
+| --- | ---: | --- |
+| boot-25 | 8.05 | Elevated clocks (1963.5 / 614.4 / 2400 MHz) |
+| boot-28 | 17.44 | Stock clocks |
+| boot-36 | 15.29 | Stock clocks, restored geometry |
+| boot-37 | 15.49 | Stock clocks |
 
-Boot-24 and boot-25 were measured at the same elevated CPU/GPU/memory clocks (1963.5 / 614.4 / 2400 MHz). These are not stock-clock results, and scenes across other builds are not necessarily identical. Boot-26 completed PC checks but has not yet been validated on Switch. Target: stable gameplay and correct graphics before a public build.
+These are measurements from earlier internal tests, not directly comparable benchmarks or a promise of performance in the current build. In the latest user test at elevated clocks, gameplay was estimated at 15–20 FPS with dips to 10. Shader caching persists across launches, but new shader compilations can still cause stutters.
 
-Boot-25 showed 303 shader-cache hits and no misses during the measured scene. Shader-cache persistence is working, but rendering artifacts are still under investigation.
+Current priorities: eliminate flicker during menu transitions and scripted events, correct lighting and transparent objects, resolve audio/video desynchronization during stalls, and reach a stable 30 real FPS. The first mission and the rest of the campaign have not yet been confirmed complete.
 
 ## Contents of this preview
 
-This initial snapshot includes the frame-rate measurement, frame-cap and vertex declaration-cache components, local log tools and synthetic tests. It is intentionally **not the complete buildable port**; other source components and dependencies are being reviewed for publication separately.
+This preview includes frame-rate measurement, frame-cap and vertex declaration-cache components, local log tools, and synthetic tests. It now also includes standalone diagnostic reports for texture block transfers and material sampler observations. It is intentionally **not the complete buildable port**; other source components and dependencies are being reviewed for publication separately.
 
 The source-only tests do not require a console or a copy of the game:
-- Python: python -B -m unittest discover -s tools/tests -p test_ghosts_logs.py
+- Python: python -B -m unittest discover -s tools/tests -p "test_ghosts_*.py"
 - C++: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure (C++20 compiler required; add -C Debug or -C Release for multi-configuration generators).
 
 ## Game files and releases
@@ -43,4 +43,4 @@ Development builds upon the work of [ReXGlue SDK](https://github.com/rexglue/rex
 
 ---
 
-Разработка продолжается. Это предварительная публикация только проверенной части исходников, без готовой сборки и файлов игры. Кампания уже запускается на реальном Switch; исправляются графика и скорость. Полный исходный код и инструкция сборки будут добавлены после проверки.
+Разработка продолжается. Это предварительная публикация проверенной части исходников, без готовой сборки и файлов игры. В последнем тесте на реальном Switch исчезли артефакты неба, игрок дошёл до начала космической сцены. Остаются мерцание, проблемы освещения и прозрачности, рассинхрон звука при фризах и просадки FPS. Текущая цель — исправить графику и добиться стабильных 30 FPS. Полное прохождение не подтверждено.
