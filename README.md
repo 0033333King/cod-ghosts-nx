@@ -8,14 +8,13 @@ An unofficial native Nintendo Switch (first-generation) port of Call of Duty: Gh
 
 The port reaches real-time campaign gameplay on a physical Switch. Internal build boot-47 passed PC checks on 1 January. In the latest hands-on session, the project lead reported that the sky artifacts had disappeared, the character eyes appeared improved, and gameplay reached the beginning of the space sequence before a voluntary exit. This is a progress report, not a completed campaign or release.
 
-| Earlier internal build | Measured campaign FPS | Test conditions |
+| Internal build | Campaign FPS | Test conditions |
 | --- | ---: | --- |
-| boot-25 | 8.05 | Elevated clocks (1963.5 / 614.4 / 2400 MHz) |
-| boot-28 | 17.44 | Stock clocks |
-| boot-36 | 15.29 | Stock clocks, restored geometry |
-| boot-37 | 15.49 | Stock clocks |
+| boot-39 | 23.54 average | Heavy section; elevated clocks (1963.5 / 768 / 2400 MHz) |
+| boot-42 | 11.32 average | Heavy section, including shader stalls; elevated clocks |
+| boot-47 (latest tested) | ~15–20, dips to ~10 | Project lead's estimate on elevated clocks; reached the start of the space sequence |
 
-These are measurements from earlier internal tests, not directly comparable benchmarks or a promise of performance in the current build. In the latest user test at elevated clocks, gameplay was estimated at 15–20 FPS with dips to 10. Shader caching persists across launches, but new shader compilations can still cause stutters.
+The measurements and latest hands-on estimate are from different scenes and test conditions and are not directly comparable. The current build is boot-47 (installed binary verified against the PC build). Shader caching persists across launches, but new shader compilations can still cause stutters.
 
 Current priorities: eliminate flicker during menu transitions and scripted events, correct lighting and transparent objects, resolve audio/video desynchronization during stalls, and reach a stable 30 real FPS. The first mission and the rest of the campaign have not yet been confirmed complete.
 
